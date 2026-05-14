@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { View, Text, Modal, TouchableOpacity, TextInput, FlatList, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing, BorderRadius, Elevation } from '../theme';
+import { colors, typography, spacing, borderRadius, elevation } from '../theme';
 import { parseCommand, generateResponse } from '../services/aiParser';
 import { useManifest } from '../store/manifestStore';
 
@@ -60,10 +60,10 @@ export function AIChatbotModal({ visible, onClose, onAction }: AIChatbotModalPro
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.headerLeft}>
-              <MaterialIcons name="auto-awesome" size={24} color={Colors.primary} />
+              <MaterialIcons name="auto-awesome" size={24} color={colors.primary} />
               <Text style={styles.headerTitle}>AI Assistant</Text>
             </View>
-            <TouchableOpacity onPress={onClose}><MaterialIcons name="close" size={24} color={Colors.secondary} /></TouchableOpacity>
+            <TouchableOpacity onPress={onClose}><MaterialIcons name="close" size={24} color={colors.secondary} /></TouchableOpacity>
           </View>
 
           {/* Messages */}
@@ -72,7 +72,7 @@ export function AIChatbotModal({ visible, onClose, onAction }: AIChatbotModalPro
             data={messages}
             keyExtractor={item => item.id}
             style={styles.messages}
-            contentContainerStyle={{ padding: Spacing.md, gap: Spacing.sm }}
+            contentContainerStyle={{ padding: spacing.md, gap: spacing.sm }}
             renderItem={({ item }) => (
               <View style={[styles.bubble, item.isUser ? styles.userBubble : styles.botBubble]}>
                 <Text style={[styles.bubbleText, item.isUser && styles.userBubbleText]}>{item.text}</Text>
@@ -85,14 +85,14 @@ export function AIChatbotModal({ visible, onClose, onAction }: AIChatbotModalPro
             <TextInput
               style={styles.input}
               placeholder="Ask me anything..."
-              placeholderTextColor={Colors.secondary}
+              placeholderTextColor={colors.secondary}
               value={input}
               onChangeText={setInput}
               onSubmitEditing={handleSend}
               returnKeyType="send"
             />
             <TouchableOpacity style={styles.sendBtn} onPress={handleSend}>
-              <MaterialIcons name="send" size={22} color={Colors.onPrimary} />
+              <MaterialIcons name="send" size={22} color={colors.onPrimary} />
             </TouchableOpacity>
           </View>
         </View>
@@ -103,17 +103,17 @@ export function AIChatbotModal({ visible, onClose, onAction }: AIChatbotModalPro
 
 const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
-  container: { backgroundColor: Colors.surfaceContainerLowest, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '75%', flex: 1 },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: Spacing.md, borderBottomWidth: 1, borderBottomColor: Colors.outlineVariant },
-  headerLeft: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
-  headerTitle: { ...Typography.headlineMd, color: Colors.onSurface },
+  container: { backgroundColor: colors.surfaceContainerLowest, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '75%', flex: 1 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: spacing.md, borderBottomWidth: 1, borderBottomColor: colors.outlineVariant },
+  headerLeft: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  headerTitle: { ...typography.headlineMd, color: colors.onSurface },
   messages: { flex: 1 },
-  bubble: { maxWidth: '85%', padding: Spacing.md, borderRadius: BorderRadius.md },
-  userBubble: { alignSelf: 'flex-end', backgroundColor: Colors.primary },
-  botBubble: { alignSelf: 'flex-start', backgroundColor: Colors.surfaceContainerLow, borderWidth: 1, borderColor: Colors.outlineVariant },
-  bubbleText: { ...Typography.bodyMd, color: Colors.onSurface },
-  userBubbleText: { color: Colors.onPrimary },
-  inputRow: { flexDirection: 'row', alignItems: 'center', padding: Spacing.md, gap: Spacing.sm, borderTopWidth: 1, borderTopColor: Colors.outlineVariant },
-  input: { flex: 1, height: 44, borderWidth: 1, borderColor: Colors.outlineVariant, borderRadius: BorderRadius.full, paddingHorizontal: Spacing.md, ...Typography.bodyMd, color: Colors.onSurface },
-  sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: Colors.primary, alignItems: 'center', justifyContent: 'center' },
+  bubble: { maxWidth: '85%', padding: spacing.md, borderRadius: borderRadius.md },
+  userBubble: { alignSelf: 'flex-end', backgroundColor: colors.primary },
+  botBubble: { alignSelf: 'flex-start', backgroundColor: colors.surfaceContainerLow, borderWidth: 1, borderColor: colors.outlineVariant },
+  bubbleText: { ...typography.bodyMd, color: colors.onSurface },
+  userBubbleText: { color: colors.onPrimary },
+  inputRow: { flexDirection: 'row', alignItems: 'center', padding: spacing.md, gap: spacing.sm, borderTopWidth: 1, borderTopColor: colors.outlineVariant },
+  input: { flex: 1, height: 44, borderWidth: 1, borderColor: colors.outlineVariant, borderRadius: borderRadius.full, paddingHorizontal: spacing.md, ...typography.bodyMd, color: colors.onSurface },
+  sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
 });

@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing, BorderRadius, Elevation } from '../theme';
+import { colors, typography, spacing, borderRadius, elevation } from '../theme';
 
 interface StatCardProps {
   label: string;
@@ -11,12 +11,12 @@ interface StatCardProps {
 }
 
 export function StatCard({ label, value, color, icon }: StatCardProps) {
-  const valueColor = color || Colors.onSurface;
+  const valueColor = color || colors.onSurface;
   return (
     <View style={styles.card}>
       {icon && (
         <View style={styles.watermark}>
-          <MaterialIcons name={icon} size={64} color={Colors.onSurface} />
+          <MaterialIcons name={icon} size={64} color={colors.onSurface} />
         </View>
       )}
       <Text style={styles.label}>{label}</Text>
@@ -27,9 +27,9 @@ export function StatCard({ label, value, color, icon }: StatCardProps) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: Colors.surfaceContainerLow,
-    borderRadius: BorderRadius.md,
-    padding: Spacing.sm,
+    backgroundColor: colors.surfaceContainerLow,
+    borderRadius: borderRadius.md,
+    padding: spacing.sm,
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
@@ -42,11 +42,11 @@ const styles = StyleSheet.create({
     opacity: 0.05,
   },
   label: {
-    ...Typography.detailXs,
-    color: Colors.secondary,
+    ...typography.detailXs,
+    color: colors.secondary,
   },
   value: {
-    ...Typography.headlineMd,
-    color: Colors.onSurface,
+    ...typography.headlineMd,
+    color: colors.onSurface,
   },
 });

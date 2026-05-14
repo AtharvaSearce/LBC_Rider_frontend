@@ -1,30 +1,24 @@
-/**
- * LBC Rider Design System — Spacing Tokens
- * Based on 4px baseline grid from DESIGN.md
- */
-
-export const Spacing = {
+export const spacing = {
   unit: 4,
   xs: 4,
   sm: 8,
   md: 16,
   lg: 24,
   xl: 32,
-  xxl: 48,
   marginMobile: 16,
   gutter: 12,
 } as const;
 
-export const BorderRadius = {
-  sm: 4,    // 0.25rem
-  default: 8,  // 0.5rem
-  md: 12,   // 0.75rem — cards & buttons
-  lg: 16,   // 1rem
-  xl: 24,   // 1.5rem
+export const borderRadius = {
+  sm: 4,
+  default: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
   full: 9999,
 } as const;
 
-export const Elevation = {
+export const elevation = {
   none: {
     shadowColor: 'transparent',
     shadowOffset: { width: 0, height: 0 },
@@ -49,7 +43,7 @@ export const Elevation = {
   lg: {
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
+    shadowOpacity: 0.12,
     shadowRadius: 8,
     elevation: 4,
   },

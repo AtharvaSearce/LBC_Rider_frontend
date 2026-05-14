@@ -1,9 +1,9 @@
-import React, { useState, useMemo } from 'react';
-import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
+import React, { useCallback, useEffect, useState, useMemo } from 'react';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, Linking, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, useFocusEffect } from 'expo-router';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing, BorderRadius, Elevation } from '../theme';
+// import { Colors, Typography, Spacing, BorderRadius, Elevation } from '../theme';
 import { useManifest } from '../store/manifestStore';
 import { TopAppBar } from '../components/TopAppBar';
 import { StopCard } from '../components/StopCard';
@@ -11,132 +11,290 @@ import { FilterTabs } from '../components/FilterTabs';
 import { StatCard } from '../components/StatCard';
 import { FloatingAIButton } from '../components/FloatingAIButton';
 import { AIChatbotModal } from '../components/AIChatbotModal';
+import { RouteMapView } from "../components/RouteMapView";
 import { StatusChip } from '../components/StatusChip';
 import { Stop } from '../types';
+import { useAppSelector, useAppDispatch } from "../store";
+import { useGetManifestQuery } from "../store/api";
+import { setManifestFromCache } from "../store/slices/manifestSlice";
+import {
+  selectManifestState,
+  selectRouteStats,
+} from "../store/selectors";
+import { offlineCache } from "../../src/services/offlineCache";
+import {
+  colors,
+  typography,
+  spacing,
+  borderRadius,
+  elevation,
+} from "../theme";
 
 type ViewMode = 'list' | 'map';
-const FILTER_TABS = ['All', 'Pending', 'Completed', 'Failed'];
+const FILTERS = ["All", "Pending", "Completed", "Failed"];
+const FILTER_MAP: Record<string, string[]> = {
+  All: [],
+  Pending: ["pending", "in_progress"],
+  Completed: ["completed"],
+  Failed: ["failed", "rts"],
+};
 
 export function SequenceScreen() {
   const router = useRouter();
-  const { state, currentStop, remainingCount } = useManifest();
-  const [viewMode, setViewMode] = useState<ViewMode>('list');
-  const [activeFilter, setActiveFilter] = useState('All');
-  const [showAI, setShowAI] = useState(false);
+  const dispatch = useAppDispatch();
+  const manifestState = useAppSelector(selectManifestState);
+  const stats = useAppSelector(selectRouteStats);
 
-  const manifest = state.manifest;
-  const stops = manifest?.stops ?? [];
+  const { data: manifest, isLoading, error, refetch, isFetching } = useGetManifestQuery();
+  console.log(manifest);
+  const [viewMode, setViewMode] = useState<"list" | "map">("list");
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [chatVisible, setChatVisible] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
-  const filteredStops = useMemo(() => {
-    if (activeFilter === 'All') return stops;
-    const statusMap: Record<string, string> = { Pending: 'pending', Completed: 'completed', Failed: 'failed' };
-    return stops.filter(s => s.status === statusMap[activeFilter]);
-  }, [stops, activeFilter]);
+  useFocusEffect(
+    useCallback(() => {
+      refetch();
+    }, [refetch])
+  );
 
-  const getVariant = (stop: Stop): 'completed' | 'current' | 'pending' => {
-    if (stop.status === 'completed') return 'completed';
-    if (currentStop && stop.id === currentStop.id) return 'current';
-    return 'pending';
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await refetch();
+    setRefreshing(false);
+  }, [refetch]);
+
+  useEffect(() => {
+    if (manifest) {
+      offlineCache.cacheManifest(manifest);
+    }
+  }, [manifest]);
+
+  useEffect(() => {
+    if (error && manifestState.stops.length === 0) {
+      offlineCache.getCachedManifest().then((cached) => {
+        if (cached) dispatch(setManifestFromCache(cached));
+      });
+    }
+  }, [error]);
+
+  const stops = manifestState.stops;
+  const filteredStops =
+  activeFilter === "All"
+    ? stops
+    : stops.filter((s) => FILTER_MAP[activeFilter]?.includes(s.status));
+  
+  const getStopVariant = (stop: Stop): "completed" | "active" | "pending" | "failed" => {
+    if (stop.status === "completed") return "completed";
+    if (stop.status === "in_progress") return "active";
+    if (stop.status === "failed" || stop.status === "rts") return "failed";
+    return "pending";
   };
 
   const handleStopPress = (stop: Stop) => {
-    router.push(`/active-route/${stop.id}`);
+    if (
+      stop.status === "completed" ||
+      stop.status === "failed" ||
+      stop.status === "rts"
+    )
+      return;
+    router.push(`/(tabs)/active-route/${stop.stopId}`);
   };
 
-  return (
-    <SafeAreaView style={styles.container}>
-      <TopAppBar onProfilePress={() => router.push('/(tabs)/profile')} />
+  const handleCall = (phone: string) => {
+    Linking.openURL(`tel:${phone}`);
+  };
 
-      {/* Segmented Control */}
-      <View style={styles.segmentedContainer}>
-        <View style={styles.segmentedControl}>
+  if (isLoading && stops.length === 0) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color={colors.primary} />
+        <Text style={styles.loadingText}>Loading manifest...</Text>
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.container}>
+      <TopAppBar />
+
+      <View style={styles.toggleContainer}>
+        <View style={styles.toggle}>
           <TouchableOpacity
-            style={[styles.segment, viewMode === 'list' && styles.activeSegment]}
-            onPress={() => setViewMode('list')}
+            style={[
+              styles.toggleBtn,
+              viewMode === "list" && styles.toggleActive,
+            ]}
+            onPress={() => setViewMode("list")}
           >
-            <MaterialIcons name="format-list-bulleted" size={18} color={viewMode === 'list' ? Colors.onSurface : Colors.secondary} />
-            <Text style={[styles.segmentText, viewMode === 'list' && styles.activeSegmentText]}>List View</Text>
+            <MaterialIcons
+              name="format-list-bulleted"
+              size={18}
+              color={viewMode === "list" ? colors.onSurface : colors.secondary}
+            />
+            <Text
+              style={[
+                styles.toggleText,
+                viewMode === "list" && styles.toggleTextActive,
+              ]}
+            >
+              List View
+            </Text>
           </TouchableOpacity>
           <TouchableOpacity
-            style={[styles.segment, viewMode === 'map' && styles.activeSegment]}
-            onPress={() => setViewMode('map')}
+            style={[
+              styles.toggleBtn,
+              viewMode === "map" && styles.toggleActive,
+            ]}
+            onPress={() => setViewMode("map")}
           >
-            <MaterialIcons name="map" size={18} color={viewMode === 'map' ? Colors.onSurface : Colors.secondary} />
-            <Text style={[styles.segmentText, viewMode === 'map' && styles.activeSegmentText]}>Map View</Text>
+            <MaterialIcons
+              name="map"
+              size={18}
+              color={viewMode === "map" ? colors.onSurface : colors.secondary}
+            />
+            <Text
+              style={[
+                styles.toggleText,
+                viewMode === "map" && styles.toggleTextActive,
+              ]}
+            >
+              Map View
+            </Text>
           </TouchableOpacity>
         </View>
       </View>
 
-      {viewMode === 'list' ? (
+      {viewMode === "list" ? (
         <FlatList
           data={filteredStops}
-          keyExtractor={item => item.id}
+          keyExtractor={(item) => item.stopId}
           contentContainerStyle={styles.listContent}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              colors={[colors.primary]}
+              tintColor={colors.primary}
+            />
+          }
           ListHeaderComponent={
-            <>
-              {/* Route Summary */}
+            <View style={styles.headerSection}>
               <View style={styles.summaryCard}>
                 <View style={styles.summaryHeader}>
                   <View>
-                    <Text style={styles.routeLabel}>Current Route</Text>
-                    <Text style={styles.routeName}>{manifest?.routeName || 'DDR-001'}</Text>
+                    <Text style={styles.summaryLabel}>Current Route</Text>
+                    <Text style={styles.summaryTitle}>
+                      {manifestState.manifest?.manifestId || "N/A"}
+                    </Text>
                   </View>
-                  <StatusChip status="in_progress" />
+                  <StatusChip status="in_progress" size="md" />
                 </View>
                 <View style={styles.statsRow}>
-                  <StatCard label="Total" value={manifest?.totalStops || 0} />
-                  <StatCard label="Completed" value={manifest?.completedStops || 0} color={Colors.tertiaryContainer} />
-                  <StatCard label="Remaining" value={remainingCount} color={Colors.primary} />
+                  <StatCard label="Total" value={stats.total} />
+                  <StatCard
+                    label="Completed"
+                    value={stats.completed}
+                    color={colors.tertiaryContainer}
+                  />
+                  <StatCard
+                    label="Remaining"
+                    value={stats.remaining}
+                    color={colors.primary}
+                  />
                 </View>
               </View>
-
-              {/* Filter Tabs */}
-              <View style={styles.filterContainer}>
-                <FilterTabs tabs={FILTER_TABS} activeTab={activeFilter} onTabPress={setActiveFilter} />
-              </View>
-            </>
+              <FilterTabs
+                tabs={FILTERS}
+                activeTab={activeFilter}
+                onTabPress={setActiveFilter}
+              />
+            </View>
           }
           renderItem={({ item }) => (
             <StopCard
               stop={item}
-              variant={getVariant(item)}
+              variant={getStopVariant(item)}
               onPress={() => handleStopPress(item)}
               onNavigate={() => handleStopPress(item)}
-              onCall={() => {}}
+              onCall={() => handleCall(item.recipient.phone)}
             />
           )}
-          ItemSeparatorComponent={() => <View style={{ height: Spacing.gutter }} />}
+          ItemSeparatorComponent={() => (
+            <View style={{ height: spacing.gutter }} />
+          )}
         />
       ) : (
-        <View style={styles.mapPlaceholder}>
-          <MaterialIcons name="map" size={64} color={Colors.secondary} />
-          <Text style={styles.mapPlaceholderText}>Map View</Text>
-          <Text style={styles.mapSubtext}>Requires Google Maps API key</Text>
-        </View>
+        <RouteMapView />
       )}
 
-      <FloatingAIButton onPress={() => setShowAI(true)} />
-      <AIChatbotModal visible={showAI} onClose={() => setShowAI(false)} />
-    </SafeAreaView>
+      <FloatingAIButton onPress={() => setChatVisible(true)} />
+      <AIChatbotModal
+        visible={chatVisible}
+        onClose={() => setChatVisible(false)}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
-  segmentedContainer: { paddingHorizontal: Spacing.marginMobile, paddingVertical: Spacing.sm, backgroundColor: Colors.surfaceContainerLow, borderBottomWidth: 1, borderBottomColor: Colors.outlineVariant, alignItems: 'center' },
-  segmentedControl: { flexDirection: 'row', backgroundColor: Colors.surfaceContainerLowest, borderRadius: BorderRadius.full, padding: 3, borderWidth: 1, borderColor: `${Colors.outlineVariant}50` },
-  segment: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, borderRadius: BorderRadius.full },
-  activeSegment: { backgroundColor: Colors.surfaceContainerLowest, ...Elevation.sm },
-  segmentText: { ...Typography.labelMd, color: Colors.secondary },
-  activeSegmentText: { color: Colors.onSurface },
-  listContent: { padding: Spacing.marginMobile, paddingBottom: 100, gap: Spacing.gutter },
-  summaryCard: { backgroundColor: Colors.surfaceContainerLowest, borderWidth: 1, borderColor: Colors.outlineVariant, borderRadius: BorderRadius.md, padding: Spacing.md },
-  summaryHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: Spacing.sm },
-  routeLabel: { ...Typography.labelMd, color: Colors.secondary },
-  routeName: { ...Typography.headlineLg, color: Colors.onSurface },
-  statsRow: { flexDirection: 'row', gap: Spacing.sm, marginTop: Spacing.md },
-  filterContainer: { marginTop: Spacing.sm },
-  mapPlaceholder: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.secondaryContainer },
-  mapPlaceholderText: { ...Typography.headlineMd, color: Colors.secondary, marginTop: Spacing.md },
-  mapSubtext: { ...Typography.detailSm, color: Colors.secondary, marginTop: Spacing.xs },
+  container: { flex: 1, backgroundColor: colors.background },
+  loadingContainer: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: spacing.md,
+  },
+  loadingText: { ...typography.bodyMd, color: colors.secondary },
+  toggleContainer: {
+    paddingHorizontal: spacing.marginMobile,
+    paddingBottom: spacing.sm,
+    paddingTop: spacing.sm,
+    backgroundColor: colors.surface,
+    alignItems: "center",
+  },
+  toggle: {
+    flexDirection: "row",
+    backgroundColor: colors.surfaceContainerLow,
+    borderRadius: borderRadius.full,
+    padding: 2,
+    borderWidth: 1,
+    borderColor: "rgba(228,190,186,0.3)",
+  },
+  toggleBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.xs,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: borderRadius.full,
+  },
+  toggleActive: {
+    backgroundColor: colors.surfaceContainerLowest,
+    ...elevation.sm,
+  },
+  toggleText: { ...typography.labelMd, color: colors.secondary },
+  toggleTextActive: { color: colors.onSurface },
+  listContent: {
+    padding: spacing.marginMobile,
+    gap: spacing.gutter,
+    paddingBottom: 100,
+  },
+  headerSection: { gap: spacing.gutter },
+  summaryCard: {
+    backgroundColor: colors.surfaceContainerLowest,
+    borderWidth: 1,
+    borderColor: colors.outlineVariant,
+    borderRadius: borderRadius.default,
+    padding: spacing.md,
+  },
+  summaryHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    marginBottom: spacing.sm,
+  },
+  summaryLabel: { ...typography.labelMd, color: colors.secondary },
+  summaryTitle: { ...typography.headlineLg, color: colors.onSurface },
+  statsRow: { flexDirection: "row", gap: spacing.sm, marginTop: spacing.md },
 });

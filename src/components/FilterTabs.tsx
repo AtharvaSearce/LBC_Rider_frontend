@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
-import { Colors, Typography, Spacing, BorderRadius } from '../theme';
+import { colors, typography, spacing, borderRadius } from '../theme';
 
 interface FilterTabsProps {
   tabs: string[];
@@ -34,26 +34,26 @@ export function FilterTabs({ tabs, activeTab, onTabPress }: FilterTabsProps) {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    gap: Spacing.sm,
-    paddingBottom: Spacing.xs,
+    gap: spacing.sm,
+    paddingBottom: spacing.xs,
   },
   tab: {
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.sm,
-    borderRadius: BorderRadius.full,
-    backgroundColor: Colors.surfaceContainerLowest,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: borderRadius.full,
+    backgroundColor: colors.surfaceContainerLowest,
     borderWidth: 1,
-    borderColor: Colors.outlineVariant,
+    borderColor: colors.outlineVariant,
   },
   activeTab: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   tabText: {
-    ...Typography.labelMd,
-    color: Colors.onSurface,
+    ...typography.labelMd,
+    color: colors.onSurface,
   },
   activeTabText: {
-    color: Colors.onPrimary,
+    color: colors.onPrimary,
   },
 });

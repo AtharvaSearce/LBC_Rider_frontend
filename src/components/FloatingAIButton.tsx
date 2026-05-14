@@ -1,7 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Elevation } from '../theme';
+import { colors, elevation } from '../theme';
 
 interface FloatingAIButtonProps {
   onPress: () => void;
@@ -10,7 +10,7 @@ interface FloatingAIButtonProps {
 export function FloatingAIButton({ onPress }: FloatingAIButtonProps) {
   return (
     <TouchableOpacity style={styles.button} onPress={onPress} activeOpacity={0.8}>
-      <MaterialIcons name="auto-awesome" size={28} color={Colors.primary} />
+      <MaterialIcons name="auto-awesome" size={28} color={colors.primary} />
     </TouchableOpacity>
   );
 }
@@ -23,12 +23,12 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: Colors.surfaceContainerLowest,
+    backgroundColor: colors.surfaceContainerLowest,
     borderWidth: 1,
-    borderColor: Colors.outlineVariant,
+    borderColor: colors.outlineVariant,
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 40,
-    ...Elevation.lg,
+    ...elevation.lg,
   },
 });

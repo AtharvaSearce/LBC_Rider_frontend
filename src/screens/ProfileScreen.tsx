@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing, BorderRadius } from '../theme';
+import { colors, typography, spacing, borderRadius } from '../theme';
 import { authService } from '../services/authService';
 import { RiderProfile } from '../types';
 
@@ -37,18 +37,18 @@ export function ProfileScreen() {
         {/* Profile Card */}
         <View style={s.profileCard}>
           <View style={s.avatarContainer}>
-            <MaterialIcons name="person" size={48} color={Colors.white} />
+            <MaterialIcons name="person" size={48} color={colors.white} />
           </View>
           <Text style={s.name}>{rider.name}</Text>
           <Text style={s.idText}>ID: {rider.id}</Text>
           
           <View style={s.detailsRow}>
             <View style={s.detailBadge}>
-              <MaterialIcons name="store" size={16} color={Colors.primary} />
+              <MaterialIcons name="store" size={16} color={colors.primary} />
               <Text style={s.detailText}>{rider.hubName}</Text>
             </View>
             <View style={s.detailBadge}>
-              <MaterialIcons name="map" size={16} color={Colors.primary} />
+              <MaterialIcons name="map" size={16} color={colors.primary} />
               <Text style={s.detailText}>{rider.zone}</Text>
             </View>
           </View>
@@ -59,20 +59,20 @@ export function ProfileScreen() {
           <Text style={s.sectionTitle}>SETTINGS</Text>
           <View style={s.card}>
             <TouchableOpacity style={s.linkItem}>
-              <MaterialIcons name="settings" size={24} color={Colors.secondary} />
+              <MaterialIcons name="settings" size={24} color={colors.secondary} />
               <Text style={s.linkText}>App Settings</Text>
-              <MaterialIcons name="chevron-right" size={24} color={Colors.outlineVariant} />
+              <MaterialIcons name="chevron-right" size={24} color={colors.outlineVariant} />
             </TouchableOpacity>
             <View style={s.divider} />
             <TouchableOpacity style={s.linkItem}>
-              <MaterialIcons name="help-outline" size={24} color={Colors.secondary} />
+              <MaterialIcons name="help-outline" size={24} color={colors.secondary} />
               <Text style={s.linkText}>Help & Support</Text>
-              <MaterialIcons name="chevron-right" size={24} color={Colors.outlineVariant} />
+              <MaterialIcons name="chevron-right" size={24} color={colors.outlineVariant} />
             </TouchableOpacity>
             <View style={s.divider} />
             <TouchableOpacity style={s.linkItem} onPress={handleLogout}>
-              <MaterialIcons name="logout" size={24} color={Colors.error} />
-              <Text style={[s.linkText, { color: Colors.error }]}>Log Out</Text>
+              <MaterialIcons name="logout" size={24} color={colors.error} />
+              <Text style={[s.linkText, { color: colors.error }]}>Log Out</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -84,22 +84,22 @@ export function ProfileScreen() {
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
-  header: { padding: Spacing.md, backgroundColor: Colors.surfaceContainerLowest, borderBottomWidth: 1, borderBottomColor: Colors.outlineVariant },
-  headerTitle: { ...Typography.headlineLg, color: Colors.onSurface },
-  content: { padding: Spacing.md, gap: Spacing.lg },
-  profileCard: { backgroundColor: Colors.surfaceContainerLowest, padding: Spacing.xl, borderRadius: BorderRadius.md, borderWidth: 1, borderColor: Colors.outlineVariant, alignItems: 'center', gap: Spacing.sm },
-  avatarContainer: { width: 80, height: 80, borderRadius: 40, backgroundColor: Colors.primaryContainer, alignItems: 'center', justifyContent: 'center', marginBottom: Spacing.sm },
-  name: { ...Typography.headlineLg, color: Colors.onSurface },
-  idText: { ...Typography.labelMd, color: Colors.secondary },
-  detailsRow: { flexDirection: 'row', gap: Spacing.sm, marginTop: Spacing.sm },
-  detailBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: Colors.primaryFixed, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, borderRadius: BorderRadius.full },
-  detailText: { ...Typography.labelMd, color: Colors.primary },
-  section: { gap: Spacing.sm },
-  sectionTitle: { ...Typography.detailSm, color: Colors.secondary, fontWeight: '700', letterSpacing: 1 },
-  card: { backgroundColor: Colors.surfaceContainerLowest, borderRadius: BorderRadius.md, borderWidth: 1, borderColor: Colors.outlineVariant },
-  linkItem: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, padding: Spacing.md },
-  linkText: { ...Typography.bodyMd, color: Colors.onSurface, flex: 1 },
-  divider: { height: 1, backgroundColor: Colors.outlineVariant, marginLeft: 48 },
-  version: { ...Typography.detailSm, color: Colors.secondary, textAlign: 'center', marginTop: Spacing.xl },
+  container: { flex: 1, backgroundColor: colors.background },
+  header: { padding: spacing.md, backgroundColor: colors.surfaceContainerLowest, borderBottomWidth: 1, borderBottomColor: colors.outlineVariant },
+  headerTitle: { ...typography.headlineLg, color: colors.onSurface },
+  content: { padding: spacing.md, gap: spacing.lg },
+  profileCard: { backgroundColor: colors.surfaceContainerLowest, padding: spacing.xl, borderRadius: borderRadius.md, borderWidth: 1, borderColor: colors.outlineVariant, alignItems: 'center', gap: spacing.sm },
+  avatarContainer: { width: 80, height: 80, borderRadius: 40, backgroundColor: colors.primaryContainer, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.sm },
+  name: { ...typography.headlineLg, color: colors.onSurface },
+  idText: { ...typography.labelMd, color: colors.secondary },
+  detailsRow: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
+  detailBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.primaryFixed, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: borderRadius.full },
+  detailText: { ...typography.labelMd, color: colors.primary },
+  section: { gap: spacing.sm },
+  sectionTitle: { ...typography.detailSm, color: colors.secondary, fontWeight: '700', letterSpacing: 1 },
+  card: { backgroundColor: colors.surfaceContainerLowest, borderRadius: borderRadius.md, borderWidth: 1, borderColor: colors.outlineVariant },
+  linkItem: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md },
+  linkText: { ...typography.bodyMd, color: colors.onSurface, flex: 1 },
+  divider: { height: 1, backgroundColor: colors.outlineVariant, marginLeft: 48 },
+  version: { ...typography.detailSm, color: colors.secondary, textAlign: 'center', marginTop: spacing.xl },
 });

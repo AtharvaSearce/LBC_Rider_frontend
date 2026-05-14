@@ -3,7 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing, BorderRadius } from '../theme';
+import { colors, typography, spacing, borderRadius } from '../theme';
 import { useManifest } from '../store/manifestStore';
 import { TopAppBar } from '../components/TopAppBar';
 
@@ -27,24 +27,24 @@ export function StopDetailScreen() {
               <Text style={s.recipientName}>{stop.recipient.name}</Text>
             </View>
             <TouchableOpacity style={s.callFab}>
-              <MaterialIcons name="call" size={24} color={Colors.onPrimary} />
+              <MaterialIcons name="call" size={24} color={colors.onPrimary} />
             </TouchableOpacity>
           </View>
           <View style={s.addressRow}>
-            <MaterialIcons name="location-on" size={20} color={Colors.secondary} />
+            <MaterialIcons name="location-on" size={20} color={colors.secondary} />
             <Text style={s.addressText}>{stop.address.text}</Text>
           </View>
         </View>
 
         {/* Map Preview */}
         <View style={s.mapPreview}>
-          <MaterialIcons name="location-on" size={32} color={Colors.primary} />
+          <MaterialIcons name="location-on" size={32} color={colors.primary} />
         </View>
 
         {/* Delivery Info */}
         <View style={s.infoCard}>
           <View style={s.infoHeader}>
-            <MaterialIcons name="local-shipping" size={24} color={Colors.primary} />
+            <MaterialIcons name="local-shipping" size={24} color={colors.primary} />
             <Text style={s.infoTitle}>Delivery Information</Text>
           </View>
           <View style={s.infoGrid}>
@@ -64,7 +64,7 @@ export function StopDetailScreen() {
           <View style={s.infoItem}>
             <Text style={s.infoLabel}>Package Details</Text>
             <View style={s.packageRow}>
-              <MaterialIcons name="inventory-2" size={18} color={Colors.onSurfaceVariant} />
+              <MaterialIcons name="inventory-2" size={18} color={colors.onSurfaceVariant} />
               <Text style={s.packageText}>{stop.packageDetails}</Text>
             </View>
           </View>
@@ -73,7 +73,7 @@ export function StopDetailScreen() {
         {/* Special Instructions */}
         {stop.specialInstructions ? (
           <View style={s.instructionsCard}>
-            <MaterialIcons name="info" size={24} color={Colors.tertiaryContainer} />
+            <MaterialIcons name="info" size={24} color={colors.tertiaryContainer} />
             <View style={{ flex: 1 }}>
               <Text style={s.instructionsTitle}>Special Instructions</Text>
               <Text style={s.instructionsText}>{stop.specialInstructions}</Text>
@@ -85,21 +85,21 @@ export function StopDetailScreen() {
       {/* Bottom Actions */}
       <View style={s.bottomActions}>
         <TouchableOpacity style={s.deliveredBtn} onPress={() => router.push(`/delivery-success/${stop.id}`)}>
-          <MaterialIcons name="check-circle" size={24} color={Colors.onPrimary} />
+          <MaterialIcons name="check-circle" size={24} color={colors.onPrimary} />
           <Text style={s.deliveredBtnText}>Mark as Delivered</Text>
         </TouchableOpacity>
         <View style={s.secondaryActions}>
           <TouchableOpacity style={s.secondaryBtn} onPress={() => router.push(`/delivery-failed/${stop.id}`)}>
-            <MaterialIcons name="cancel" size={20} color={Colors.onSurfaceVariant} />
+            <MaterialIcons name="cancel" size={20} color={colors.onSurfaceVariant} />
             <Text style={s.secondaryBtnText}>Failed</Text>
           </TouchableOpacity>
           <TouchableOpacity style={s.secondaryBtn}>
-            <MaterialIcons name="event-repeat" size={20} color={Colors.onSurfaceVariant} />
+            <MaterialIcons name="event-repeat" size={20} color={colors.onSurfaceVariant} />
             <Text style={s.secondaryBtnText}>Reschedule</Text>
           </TouchableOpacity>
         </View>
         <TouchableOpacity style={s.rtsBtn}>
-          <MaterialIcons name="undo" size={18} color={Colors.secondary} />
+          <MaterialIcons name="undo" size={18} color={colors.secondary} />
           <Text style={s.rtsBtnText}>Return to Hub (RTS)</Text>
         </TouchableOpacity>
       </View>
@@ -108,37 +108,37 @@ export function StopDetailScreen() {
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
-  scrollContent: { padding: Spacing.md, gap: Spacing.gutter, paddingBottom: 280 },
-  recipientCard: { backgroundColor: Colors.surfaceContainerLowest, borderRadius: BorderRadius.md, borderWidth: 1, borderColor: Colors.outlineVariant, borderLeftWidth: 2, borderLeftColor: Colors.primary, padding: Spacing.md, gap: Spacing.sm },
+  container: { flex: 1, backgroundColor: colors.background },
+  scrollContent: { padding: spacing.md, gap: spacing.gutter, paddingBottom: 280 },
+  recipientCard: { backgroundColor: colors.surfaceContainerLowest, borderRadius: borderRadius.md, borderWidth: 1, borderColor: colors.outlineVariant, borderLeftWidth: 2, borderLeftColor: colors.primary, padding: spacing.md, gap: spacing.sm },
   recipientHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
-  stopLabel: { ...Typography.detailSm, color: Colors.secondary, letterSpacing: 1, textTransform: 'uppercase' },
-  recipientName: { ...Typography.headlineLg, color: Colors.onSurface, fontWeight: '700' },
-  callFab: { width: 40, height: 40, borderRadius: 20, backgroundColor: Colors.primary, alignItems: 'center', justifyContent: 'center' },
-  addressRow: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.sm },
-  addressText: { ...Typography.bodyMd, color: Colors.onSurfaceVariant, flex: 1, lineHeight: 20 },
-  mapPreview: { height: 160, backgroundColor: Colors.secondaryContainer, borderRadius: BorderRadius.md, borderWidth: 1, borderColor: Colors.outlineVariant, alignItems: 'center', justifyContent: 'center' },
-  infoCard: { backgroundColor: Colors.surfaceContainerLowest, borderRadius: BorderRadius.md, borderWidth: 1, borderColor: Colors.outlineVariant, padding: Spacing.md, gap: Spacing.gutter },
-  infoHeader: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, borderBottomWidth: 1, borderBottomColor: Colors.surfaceContainerHigh, paddingBottom: Spacing.sm },
-  infoTitle: { ...Typography.headlineMd, color: Colors.onSurface },
-  infoGrid: { flexDirection: 'row', gap: Spacing.sm },
-  infoItem: { flex: 1, gap: Spacing.xs },
-  infoLabel: { ...Typography.detailXs, color: Colors.secondary },
-  infoValue: { ...Typography.labelMd, color: Colors.onSurface },
-  codBox: { backgroundColor: Colors.surfaceContainer, paddingHorizontal: Spacing.sm, paddingVertical: Spacing.sm, borderRadius: BorderRadius.md, borderWidth: 1, borderColor: Colors.outlineVariant },
-  codLabel: { ...Typography.detailXs, color: Colors.secondary, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
-  codValue: { ...Typography.headlineLg, color: Colors.primary, fontWeight: '700' },
-  packageRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs },
-  packageText: { ...Typography.bodyMd, color: Colors.onSurfaceVariant },
-  instructionsCard: { backgroundColor: Colors.surfaceContainerLow, borderRadius: BorderRadius.md, borderWidth: 1, borderColor: Colors.outlineVariant, padding: Spacing.md, flexDirection: 'row', gap: Spacing.sm, alignItems: 'flex-start' },
-  instructionsTitle: { ...Typography.labelMd, color: Colors.onSurface, marginBottom: 2 },
-  instructionsText: { ...Typography.bodyMd, color: Colors.onSurfaceVariant },
-  bottomActions: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: Colors.surfaceContainerLowest, borderTopWidth: 1, borderTopColor: Colors.outlineVariant, padding: Spacing.md, gap: Spacing.sm },
-  deliveredBtn: { height: 48, backgroundColor: Colors.primary, borderRadius: BorderRadius.md, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.sm },
-  deliveredBtnText: { ...Typography.headlineMd, color: Colors.onPrimary },
-  secondaryActions: { flexDirection: 'row', gap: Spacing.sm },
-  secondaryBtn: { flex: 1, height: 48, backgroundColor: Colors.surfaceContainerLowest, borderWidth: 1, borderColor: Colors.outline, borderRadius: BorderRadius.md, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.xs },
-  secondaryBtnText: { ...Typography.labelMd, color: Colors.onSurfaceVariant },
-  rtsBtn: { height: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.xs },
-  rtsBtnText: { ...Typography.labelMd, color: Colors.secondary },
+  stopLabel: { ...typography.detailSm, color: colors.secondary, letterSpacing: 1, textTransform: 'uppercase' },
+  recipientName: { ...typography.headlineLg, color: colors.onSurface, fontWeight: '700' },
+  callFab: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
+  addressRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  addressText: { ...typography.bodyMd, color: colors.onSurfaceVariant, flex: 1, lineHeight: 20 },
+  mapPreview: { height: 160, backgroundColor: colors.secondaryContainer, borderRadius: borderRadius.md, borderWidth: 1, borderColor: colors.outlineVariant, alignItems: 'center', justifyContent: 'center' },
+  infoCard: { backgroundColor: colors.surfaceContainerLowest, borderRadius: borderRadius.md, borderWidth: 1, borderColor: colors.outlineVariant, padding: spacing.md, gap: spacing.gutter },
+  infoHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, borderBottomWidth: 1, borderBottomColor: colors.surfaceContainerHigh, paddingBottom: spacing.sm },
+  infoTitle: { ...typography.headlineMd, color: colors.onSurface },
+  infoGrid: { flexDirection: 'row', gap: spacing.sm },
+  infoItem: { flex: 1, gap: spacing.xs },
+  infoLabel: { ...typography.detailXs, color: colors.secondary },
+  infoValue: { ...typography.labelMd, color: colors.onSurface },
+  codBox: { backgroundColor: colors.surfaceContainer, paddingHorizontal: spacing.sm, paddingVertical: spacing.sm, borderRadius: borderRadius.md, borderWidth: 1, borderColor: colors.outlineVariant },
+  codLabel: { ...typography.detailXs, color: colors.secondary, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
+  codValue: { ...typography.headlineLg, color: colors.primary, fontWeight: '700' },
+  packageRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  packageText: { ...typography.bodyMd, color: colors.onSurfaceVariant },
+  instructionsCard: { backgroundColor: colors.surfaceContainerLow, borderRadius: borderRadius.md, borderWidth: 1, borderColor: colors.outlineVariant, padding: spacing.md, flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
+  instructionsTitle: { ...typography.labelMd, color: colors.onSurface, marginBottom: 2 },
+  instructionsText: { ...typography.bodyMd, color: colors.onSurfaceVariant },
+  bottomActions: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: colors.surfaceContainerLowest, borderTopWidth: 1, borderTopColor: colors.outlineVariant, padding: spacing.md, gap: spacing.sm },
+  deliveredBtn: { height: 48, backgroundColor: colors.primary, borderRadius: borderRadius.md, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
+  deliveredBtnText: { ...typography.headlineMd, color: colors.onPrimary },
+  secondaryActions: { flexDirection: 'row', gap: spacing.sm },
+  secondaryBtn: { flex: 1, height: 48, backgroundColor: colors.surfaceContainerLowest, borderWidth: 1, borderColor: colors.outline, borderRadius: borderRadius.md, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs },
+  secondaryBtnText: { ...typography.labelMd, color: colors.onSurfaceVariant },
+  rtsBtn: { height: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs },
+  rtsBtnText: { ...typography.labelMd, color: colors.secondary },
 });

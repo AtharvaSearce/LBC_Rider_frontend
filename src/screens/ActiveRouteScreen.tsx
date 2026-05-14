@@ -3,7 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, Image, StyleSheet } from 'rea
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing, BorderRadius, Elevation } from '../theme';
+import { colors, typography, spacing, borderRadius, elevation } from '../theme';
 import { useManifest } from '../store/manifestStore';
 import { useGeofencing } from '../hooks/useGeofencing';
 import { TopAppBar } from '../components/TopAppBar';
@@ -64,7 +64,7 @@ export function ActiveRouteScreen() {
         {/* Current Stop Card */}
         <View style={styles.stopCard}>
           <View style={styles.currentBadge}>
-            <MaterialIcons name="location-on" size={16} color={Colors.primary} />
+            <MaterialIcons name="location-on" size={16} color={colors.primary} />
             <Text style={styles.currentBadgeText}>Current</Text>
           </View>
 
@@ -72,7 +72,7 @@ export function ActiveRouteScreen() {
             <Text style={styles.stopLabel}>Stop {stop.sequence}</Text>
             <Text style={styles.stopName}>{stop.recipient.name}</Text>
             <View style={styles.addressRow}>
-              <MaterialIcons name="map" size={20} color={Colors.secondary} />
+              <MaterialIcons name="map" size={20} color={colors.secondary} />
               <Text style={styles.stopAddress}>{stop.address.text}</Text>
             </View>
           </View>
@@ -80,7 +80,7 @@ export function ActiveRouteScreen() {
           <View style={styles.detailsGrid}>
             <View style={styles.detailItem}>
               <Text style={styles.detailLabel}>Distance</Text>
-              <Text style={styles.detailValue}>{stop.distanceKm} km away</Text>
+              <Text style={styles.detailValue}>{stop.distance} km away</Text>
             </View>
             <View style={styles.detailItem}>
               <Text style={styles.detailLabel}>ETA</Text>
@@ -92,16 +92,16 @@ export function ActiveRouteScreen() {
             </View>
             <View style={styles.detailItem}>
               <Text style={styles.detailLabel}>COD Amount</Text>
-              <Text style={[styles.detailValue, { color: Colors.primary }]}>₱{stop.codAmount.toLocaleString()}</Text>
+              <Text style={[styles.detailValue, { color: colors.primary }]}>₱{stop.codAmount.toLocaleString()}</Text>
             </View>
           </View>
 
           {/* Mini Map Preview */}
           <View style={styles.miniMap}>
-            <MaterialIcons name="map" size={48} color={Colors.secondary} />
+            <MaterialIcons name="map" size={48} color={colors.secondary} />
             <Text style={styles.miniMapText}>Route Preview</Text>
             <TouchableOpacity style={styles.navigateBtn}>
-              <MaterialIcons name="navigation" size={16} color={Colors.primary} />
+              <MaterialIcons name="navigation" size={16} color={colors.primary} />
               <Text style={styles.navigateBtnText}>Navigate</Text>
             </TouchableOpacity>
           </View>
@@ -121,7 +121,7 @@ export function ActiveRouteScreen() {
                   <Text style={styles.nextStopAddress}>{ns.address.text}</Text>
                 </View>
               </View>
-              <Text style={styles.nextStopDistance}>{ns.distanceKm} km{'\n'}{ns.eta}</Text>
+              <Text style={styles.nextStopDistance}>{ns.distance} km{'\n'}{ns.eta}</Text>
             </View>
           ))}
         </View>
@@ -143,39 +143,39 @@ export function ActiveRouteScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.surfaceContainerLowest },
-  scrollContent: { padding: Spacing.md, gap: Spacing.lg, paddingBottom: 100 },
-  progressSection: { gap: Spacing.sm },
+  container: { flex: 1, backgroundColor: colors.surfaceContainerLowest },
+  scrollContent: { padding: spacing.md, gap: spacing.lg, paddingBottom: 100 },
+  progressSection: { gap: spacing.sm },
   progressHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
-  activeRouteTitle: { ...Typography.headlineLg, color: Colors.onSurface },
-  progressLabel: { ...Typography.labelMd, color: Colors.secondary },
-  progressBar: { height: 8, backgroundColor: Colors.surfaceContainerHigh, borderRadius: 4, overflow: 'hidden' },
-  progressFill: { height: '100%', backgroundColor: Colors.primary, borderRadius: 4 },
-  stopCard: { backgroundColor: Colors.surfaceContainerLowest, borderLeftWidth: 2, borderLeftColor: Colors.primary, borderWidth: 1, borderColor: Colors.secondaryFixedDim, borderRadius: BorderRadius.md, padding: Spacing.md, gap: Spacing.md, position: 'relative' },
-  currentBadge: { position: 'absolute', top: Spacing.md, right: Spacing.md, flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, backgroundColor: Colors.primaryFixed, paddingHorizontal: Spacing.sm, paddingVertical: Spacing.xs, borderRadius: BorderRadius.full },
-  currentBadgeText: { ...Typography.labelMd, color: Colors.primary },
-  stopInfo: { gap: Spacing.xs },
-  stopLabel: { ...Typography.labelMd, color: Colors.secondary },
-  stopName: { ...Typography.headlineLg, color: Colors.onSurface },
-  addressRow: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.xs, marginTop: Spacing.xs },
-  stopAddress: { ...Typography.bodyMd, color: Colors.onSurfaceVariant, flex: 1 },
-  detailsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm, borderTopWidth: 1, borderBottomWidth: 1, borderColor: Colors.surfaceContainerHigh, paddingVertical: Spacing.md },
+  activeRouteTitle: { ...typography.headlineLg, color: colors.onSurface },
+  progressLabel: { ...typography.labelMd, color: colors.secondary },
+  progressBar: { height: 8, backgroundColor: colors.surfaceContainerHigh, borderRadius: 4, overflow: 'hidden' },
+  progressFill: { height: '100%', backgroundColor: colors.primary, borderRadius: 4 },
+  stopCard: { backgroundColor: colors.surfaceContainerLowest, borderLeftWidth: 2, borderLeftColor: colors.primary, borderWidth: 1, borderColor: colors.secondaryFixedDim, borderRadius: borderRadius.md, padding: spacing.md, gap: spacing.md, position: 'relative' },
+  currentBadge: { position: 'absolute', top: spacing.md, right: spacing.md, flexDirection: 'row', alignItems: 'center', gap: spacing.xs, backgroundColor: colors.primaryFixed, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, borderRadius: borderRadius.full },
+  currentBadgeText: { ...typography.labelMd, color: colors.primary },
+  stopInfo: { gap: spacing.xs },
+  stopLabel: { ...typography.labelMd, color: colors.secondary },
+  stopName: { ...typography.headlineLg, color: colors.onSurface },
+  addressRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.xs, marginTop: spacing.xs },
+  stopAddress: { ...typography.bodyMd, color: colors.onSurfaceVariant, flex: 1 },
+  detailsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.surfaceContainerHigh, paddingVertical: spacing.md },
   detailItem: { width: '48%' },
-  detailLabel: { ...Typography.detailSm, color: Colors.secondary },
-  detailValue: { ...Typography.headlineMd, color: Colors.onSurface },
-  miniMap: { height: 128, backgroundColor: Colors.surfaceContainerHigh, borderRadius: BorderRadius.md, borderWidth: 1, borderColor: Colors.secondaryFixedDim, alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' },
-  miniMapText: { ...Typography.detailSm, color: Colors.secondary, marginTop: 4 },
-  navigateBtn: { position: 'absolute', bottom: Spacing.sm, right: Spacing.sm, flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, backgroundColor: Colors.surfaceContainerLowest, paddingHorizontal: Spacing.sm, paddingVertical: Spacing.xs, borderRadius: BorderRadius.sm, borderWidth: 1, borderColor: Colors.secondaryFixedDim },
-  navigateBtnText: { ...Typography.labelMd, color: Colors.primary },
-  nextSection: { gap: Spacing.sm },
-  nextTitle: { ...Typography.headlineMd, color: Colors.onSurface },
-  nextStopCard: { backgroundColor: Colors.surfaceContainerLowest, borderWidth: 1, borderColor: Colors.secondaryFixedDim, borderRadius: BorderRadius.md, padding: Spacing.sm, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', ...Elevation.sm },
-  nextStopLeft: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, flex: 1 },
-  nextStopBadge: { width: 32, height: 32, borderRadius: 16, backgroundColor: Colors.surfaceContainerHigh, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Colors.secondaryFixedDim },
-  nextStopBadgeText: { ...Typography.labelMd, color: Colors.secondary },
-  nextStopName: { ...Typography.labelMd, color: Colors.onSurface },
-  nextStopAddress: { ...Typography.detailSm, color: Colors.secondary },
-  nextStopDistance: { ...Typography.detailSm, color: Colors.secondary, textAlign: 'right' },
-  arrivedBtn: { height: 48, backgroundColor: Colors.primary, borderRadius: BorderRadius.md, alignItems: 'center', justifyContent: 'center', ...Elevation.sm },
-  arrivedBtnText: { ...Typography.headlineMd, color: Colors.onPrimary },
+  detailLabel: { ...typography.detailSm, color: colors.secondary },
+  detailValue: { ...typography.headlineMd, color: colors.onSurface },
+  miniMap: { height: 128, backgroundColor: colors.surfaceContainerHigh, borderRadius: borderRadius.md, borderWidth: 1, borderColor: colors.secondaryFixedDim, alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' },
+  miniMapText: { ...typography.detailSm, color: colors.secondary, marginTop: 4 },
+  navigateBtn: { position: 'absolute', bottom: spacing.sm, right: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.xs, backgroundColor: colors.surfaceContainerLowest, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, borderRadius: borderRadius.sm, borderWidth: 1, borderColor: colors.secondaryFixedDim },
+  navigateBtnText: { ...typography.labelMd, color: colors.primary },
+  nextSection: { gap: spacing.sm },
+  nextTitle: { ...typography.headlineMd, color: colors.onSurface },
+  nextStopCard: { backgroundColor: colors.surfaceContainerLowest, borderWidth: 1, borderColor: colors.secondaryFixedDim, borderRadius: borderRadius.md, padding: spacing.sm, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', ...elevation.sm },
+  nextStopLeft: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flex: 1 },
+  nextStopBadge: { width: 32, height: 32, borderRadius: 16, backgroundColor: colors.surfaceContainerHigh, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.secondaryFixedDim },
+  nextStopBadgeText: { ...typography.labelMd, color: colors.secondary },
+  nextStopName: { ...typography.labelMd, color: colors.onSurface },
+  nextStopAddress: { ...typography.detailSm, color: colors.secondary },
+  nextStopDistance: { ...typography.detailSm, color: colors.secondary, textAlign: 'right' },
+  arrivedBtn: { height: 48, backgroundColor: colors.primary, borderRadius: borderRadius.md, alignItems: 'center', justifyContent: 'center', ...elevation.sm },
+  arrivedBtnText: { ...typography.headlineMd, color: colors.onPrimary },
 });

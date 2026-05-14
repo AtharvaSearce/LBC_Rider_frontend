@@ -1,83 +1,84 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing, BorderRadius, Elevation } from '../theme';
-import { Stop } from '../types';
-
-type StopCardVariant = 'completed' | 'current' | 'pending';
+import { colors, typography, spacing, borderRadius, elevation } from '../theme';
+import type { Stop } from '../types';
 
 interface StopCardProps {
   stop: Stop;
-  variant: StopCardVariant;
-  onPress: () => void;
+  variant: 'completed' | 'active' | 'pending' | 'failed';
+  onPress?: () => void;
   onNavigate?: () => void;
   onCall?: () => void;
 }
 
 export function StopCard({ stop, variant, onPress, onNavigate, onCall }: StopCardProps) {
+  const isActive = variant === 'active';
   const isCompleted = variant === 'completed';
-  const isCurrent = variant === 'current';
+  const isFailed = variant === 'failed';
 
   return (
     <TouchableOpacity
       style={[
         styles.card,
-        isCurrent && styles.currentCard,
+        isActive && styles.activeCard,
         isCompleted && styles.completedCard,
+        isFailed && styles.failedCard,
       ]}
       onPress={onPress}
       activeOpacity={0.7}
     >
-      {isCurrent && (
-        <View style={styles.nextBadge}>
-          <Text style={styles.nextBadgeText}>NEXT STOP</Text>
+      {isActive && (
+        <View style={styles.nextStopBadge}>
+          <Text style={styles.nextStopText}>NEXT STOP</Text>
         </View>
       )}
 
-      <View style={styles.row}>
-        {/* Sequence Number & Status Icon */}
+      <View style={styles.content}>
         <View style={styles.sequenceCol}>
-          <Text style={[styles.sequenceNumber, isCurrent && styles.currentSequence]}>
+          <Text style={[
+            styles.sequenceNumber,
+            isActive && { color: colors.primary },
+            isFailed && { color: colors.error },
+          ]}>
             {String(stop.sequence).padStart(2, '0')}
           </Text>
-          {isCompleted && (
-            <MaterialIcons name="check-circle" size={20} color={Colors.tertiaryContainer} />
-          )}
-          {isCurrent && (
-            <MaterialIcons name="location-on" size={20} color={Colors.primary} />
-          )}
-          {!isCompleted && !isCurrent && (
-            <MaterialIcons name="radio-button-unchecked" size={20} color={Colors.secondary} />
+          {isCompleted ? (
+            <MaterialIcons name="check-circle" size={20} color={colors.tertiaryContainer} />
+          ) : isActive ? (
+            <MaterialIcons name="location-on" size={20} color={colors.primary} />
+          ) : isFailed ? (
+            <MaterialIcons name="cancel" size={20} color={colors.error} />
+          ) : (
+            <MaterialIcons name="radio-button-unchecked" size={20} color={colors.secondary} />
           )}
         </View>
 
-        {/* Content */}
-        <View style={styles.content}>
+        <View style={[styles.details, isActive && { paddingRight: spacing.md }]}>
           <View style={styles.headerRow}>
             <View style={styles.nameCol}>
-              <Text style={[styles.name, isCurrent && styles.currentName]}>
+              <Text style={[isActive ? styles.nameActive : styles.name]}>
                 {stop.recipient.name}
               </Text>
               <Text style={styles.tracking}>{stop.trackingNumber}</Text>
             </View>
-            <Text style={[styles.distance, isCurrent && styles.currentDistance]}>
-              {stop.distanceKm < 1 ? `${(stop.distanceKm * 1000).toFixed(0)} m` : `${stop.distanceKm.toFixed(1)} km`}
+            <Text style={[styles.distance, isActive && { color: colors.primary, fontWeight: '700' }]}>
+              {stop.distance ? `${stop.distance} km` : ''}
             </Text>
           </View>
 
-          <Text style={[styles.address, isCurrent && styles.currentAddress]} numberOfLines={isCurrent ? 2 : 1}>
+          <Text style={[isActive ? styles.addressActive : styles.address]} numberOfLines={isActive ? 3 : 1}>
             {stop.address.text}
           </Text>
 
-          {/* Action buttons for current stop */}
-          {isCurrent && (
-            <View style={styles.actions}>
+          {isActive && (
+            <View style={styles.actionRow}>
               <TouchableOpacity style={styles.navigateBtn} onPress={onNavigate}>
-                <MaterialIcons name="directions" size={20} color={Colors.onPrimary} />
-                <Text style={styles.navigateBtnText}>Navigate</Text>
+                <MaterialIcons name="navigation" size={20} color={colors.onPrimary} />
+                <Text style={styles.navigateBtnText}>Start Route</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.callBtn} onPress={onCall}>
-                <MaterialIcons name="call" size={20} color={Colors.onSurface} />
+                <MaterialIcons name="call" size={20} color={colors.onSurface} />
               </TouchableOpacity>
             </View>
           )}
@@ -89,57 +90,58 @@ export function StopCard({ stop, variant, onPress, onNavigate, onCall }: StopCar
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: Colors.surfaceContainerLowest,
+    backgroundColor: colors.surfaceContainerLowest,
     borderWidth: 1,
-    borderColor: Colors.outlineVariant,
-    borderRadius: BorderRadius.md,
-    padding: Spacing.md,
+    borderColor: colors.outlineVariant,
+    borderRadius: borderRadius.default,
+    padding: spacing.md,
   },
-  currentCard: {
+  activeCard: {
     borderLeftWidth: 4,
-    borderLeftColor: Colors.primary,
-    ...Elevation.sm,
-    position: 'relative',
+    borderLeftColor: colors.primary,
+    ...elevation.sm,
     overflow: 'hidden',
   },
   completedCard: {
     opacity: 0.7,
   },
-  nextBadge: {
+  failedCard: {
+    borderLeftWidth: 4,
+    borderLeftColor: colors.error,
+    opacity: 0.85,
+  },
+  nextStopBadge: {
     position: 'absolute',
     top: 0,
     right: 0,
-    backgroundColor: Colors.primary,
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: Spacing.xs,
-    borderBottomLeftRadius: BorderRadius.md,
+    backgroundColor: colors.primary,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
+    borderBottomLeftRadius: borderRadius.default,
   },
-  nextBadgeText: {
-    ...Typography.detailXs,
-    color: Colors.onPrimary,
+  nextStopText: {
+    ...typography.detailXs,
+    color: colors.onPrimary,
     fontWeight: '700',
     letterSpacing: 0.5,
-    textTransform: 'uppercase',
-  },
-  row: {
-    flexDirection: 'row',
-    gap: Spacing.md,
-  },
-  sequenceCol: {
-    alignItems: 'center',
-    width: 32,
-    gap: Spacing.xs,
-  },
-  sequenceNumber: {
-    ...Typography.headlineMd,
-    color: Colors.secondary,
-  },
-  currentSequence: {
-    color: Colors.primary,
   },
   content: {
+    flexDirection: 'row',
+    gap: spacing.md,
+    alignItems: 'flex-start',
+  },
+  sequenceCol: {
+    width: 32,
+    alignItems: 'center',
+    flexShrink: 0,
+  },
+  sequenceNumber: {
+    ...typography.headlineMd,
+    color: colors.secondary,
+    marginBottom: spacing.xs,
+  },
+  details: {
     flex: 1,
-    paddingRight: Spacing.md,
   },
   headerRow: {
     flexDirection: 'row',
@@ -150,60 +152,56 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   name: {
-    ...Typography.labelMd,
-    color: Colors.onSurface,
+    ...typography.labelMd,
+    color: colors.onSurface,
   },
-  currentName: {
-    ...Typography.headlineMd,
-    color: Colors.onSurface,
+  nameActive: {
+    ...typography.headlineMd,
+    color: colors.onSurface,
   },
   tracking: {
-    ...Typography.detailSm,
-    color: Colors.secondary,
+    ...typography.detailSm,
+    color: colors.secondary,
   },
   distance: {
-    ...Typography.detailSm,
-    color: Colors.secondary,
-  },
-  currentDistance: {
-    ...Typography.labelMd,
-    color: Colors.primary,
-    fontWeight: '700',
+    ...typography.detailSm,
+    color: colors.secondary,
   },
   address: {
-    ...Typography.detailSm,
-    color: Colors.secondary,
-    marginTop: Spacing.sm,
+    ...typography.detailSm,
+    color: colors.secondary,
+    marginTop: spacing.sm,
   },
-  currentAddress: {
-    ...Typography.bodyMd,
-    color: Colors.onSurface,
+  addressActive: {
+    ...typography.bodyMd,
+    color: colors.onSurface,
+    marginTop: spacing.sm,
   },
-  actions: {
+  actionRow: {
     flexDirection: 'row',
-    gap: Spacing.sm,
-    marginTop: Spacing.md,
+    gap: spacing.sm,
+    marginTop: spacing.md,
   },
   navigateBtn: {
     flex: 1,
     height: 48,
-    backgroundColor: Colors.primary,
-    borderRadius: BorderRadius.md,
+    backgroundColor: colors.primary,
+    borderRadius: borderRadius.default,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.xs,
+    gap: spacing.xs,
   },
   navigateBtnText: {
-    ...Typography.labelMd,
-    color: Colors.onPrimary,
+    ...typography.labelMd,
+    color: colors.onPrimary,
   },
   callBtn: {
     width: 48,
     height: 48,
     borderWidth: 1,
-    borderColor: Colors.outlineVariant,
-    borderRadius: BorderRadius.md,
+    borderColor: colors.outlineVariant,
+    borderRadius: borderRadius.default,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing } from '../theme';
+import { colors, typography, spacing } from '../theme';
 
 interface TopAppBarProps {
   onMenuPress?: () => void;
@@ -12,11 +12,11 @@ export function TopAppBar({ onMenuPress, onProfilePress }: TopAppBarProps) {
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.iconButton} onPress={onMenuPress}>
-        <MaterialIcons name="menu" size={24} color={Colors.primary} />
+        <MaterialIcons name="menu" size={24} color={colors.primary} />
       </TouchableOpacity>
       <Text style={styles.title}>LBC RIDER</Text>
       <TouchableOpacity style={styles.iconButton} onPress={onProfilePress}>
-        <MaterialIcons name="account-circle" size={24} color={Colors.primary} />
+        <MaterialIcons name="account-circle" size={24} color={colors.primary} />
       </TouchableOpacity>
     </View>
   );
@@ -28,14 +28,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: Spacing.marginMobile,
-    backgroundColor: Colors.surface,
+    paddingHorizontal: spacing.marginMobile,
+    backgroundColor: colors.surface,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.outlineVariant,
+    borderBottomColor: colors.outlineVariant,
   },
   title: {
-    ...Typography.headlineLg,
-    color: Colors.primary,
+    ...typography.headlineLg,
+    color: colors.primary,
     letterSpacing: -0.5,
     textTransform: 'uppercase',
   },

@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { View, Text, FlatList, TouchableOpacity, TextInput, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing, BorderRadius } from '../theme';
+import { colors, typography, spacing, borderRadius } from '../theme';
 import { useManifest } from '../store/manifestStore';
 import { TopAppBar } from '../components/TopAppBar';
 import { FilterTabs } from '../components/FilterTabs';
@@ -54,8 +54,8 @@ export function DeliveriesScreen() {
       <View style={s.card}>
         <View style={s.cardHeader}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <View style={[s.iconBox, { backgroundColor: isCompleted ? Colors.statusSuccessLight : Colors.statusFailedLight }]}>
-              <MaterialIcons name={isCompleted ? 'check' : 'close'} size={16} color={isCompleted ? Colors.statusSuccess : Colors.statusFailed} />
+            <View style={[s.iconBox, { backgroundColor: isCompleted ? colors.successLight : colors.failedLight }]}>
+              <MaterialIcons name={isCompleted ? 'check' : 'close'} size={16} color={isCompleted ? colors.success : colors.failed} />
             </View>
             <Text style={s.timeText}>{new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</Text>
           </View>
@@ -84,7 +84,7 @@ export function DeliveriesScreen() {
 
       <View style={s.searchContainer}>
         <View style={s.searchBar}>
-          <MaterialIcons name="search" size={20} color={Colors.secondary} />
+          <MaterialIcons name="search" size={20} color={colors.secondary} />
           <TextInput
             style={s.searchInput}
             placeholder="Search Tracking No. or Recipient"
@@ -93,7 +93,7 @@ export function DeliveriesScreen() {
           />
           {searchQuery ? (
             <TouchableOpacity onPress={() => setSearchQuery('')}>
-              <MaterialIcons name="close" size={20} color={Colors.secondary} />
+              <MaterialIcons name="close" size={20} color={colors.secondary} />
             </TouchableOpacity>
           ) : null}
         </View>
@@ -108,24 +108,24 @@ export function DeliveriesScreen() {
             {/* Bento Grid Metrics */}
             <View style={s.bentoGrid}>
               <View style={[s.bentoItem, s.bentoTotal]}>
-                <MaterialIcons name="list-alt" size={24} color={Colors.onSurface} style={s.bentoIcon} />
+                <MaterialIcons name="list-alt" size={24} color={colors.onSurface} style={s.bentoIcon} />
                 <Text style={s.bentoLabel}>Total Stops</Text>
                 <Text style={s.bentoValue}>{totalStops}</Text>
               </View>
               <View style={[s.bentoItem, s.bentoCompleted]}>
-                <MaterialIcons name="check-circle" size={24} color={Colors.statusSuccess} style={s.bentoIcon} />
-                <Text style={[s.bentoLabel, { color: Colors.statusSuccess }]}>Delivered</Text>
-                <Text style={[s.bentoValue, { color: Colors.statusSuccess }]}>{completedStops}</Text>
+                <MaterialIcons name="check-circle" size={24} color={colors.success} style={s.bentoIcon} />
+                <Text style={[s.bentoLabel, { color: colors.success }]}>Delivered</Text>
+                <Text style={[s.bentoValue, { color: colors.success }]}>{completedStops}</Text>
               </View>
               <View style={[s.bentoItem, s.bentoFailed]}>
-                <MaterialIcons name="error" size={24} color={Colors.statusFailed} style={s.bentoIcon} />
-                <Text style={[s.bentoLabel, { color: Colors.statusFailed }]}>Failed</Text>
-                <Text style={[s.bentoValue, { color: Colors.statusFailed }]}>{failedStops}</Text>
+                <MaterialIcons name="error" size={24} color={colors.failed} style={s.bentoIcon} />
+                <Text style={[s.bentoLabel, { color: colors.failed }]}>Failed</Text>
+                <Text style={[s.bentoValue, { color: colors.failed }]}>{failedStops}</Text>
               </View>
               <View style={[s.bentoItem, s.bentoReturned]}>
-                <MaterialIcons name="undo" size={24} color={Colors.statusRts} style={s.bentoIcon} />
-                <Text style={[s.bentoLabel, { color: Colors.statusRts }]}>Returned</Text>
-                <Text style={[s.bentoValue, { color: Colors.statusRts }]}>{returnedStops}</Text>
+                <MaterialIcons name="undo" size={24} color={colors.rts} style={s.bentoIcon} />
+                <Text style={[s.bentoLabel, { color: colors.rts }]}>Returned</Text>
+                <Text style={[s.bentoValue, { color: colors.rts }]}>{returnedStops}</Text>
               </View>
             </View>
 
@@ -136,10 +136,10 @@ export function DeliveriesScreen() {
           </>
         }
         renderItem={renderHistoryCard}
-        ItemSeparatorComponent={() => <View style={{ height: Spacing.sm }} />}
+        ItemSeparatorComponent={() => <View style={{ height: spacing.sm }} />}
         ListEmptyComponent={
           <View style={s.emptyState}>
-            <MaterialIcons name="history" size={48} color={Colors.outlineVariant} />
+            <MaterialIcons name="history" size={48} color={colors.outlineVariant} />
             <Text style={s.emptyStateText}>No history found</Text>
           </View>
         }
@@ -149,32 +149,32 @@ export function DeliveriesScreen() {
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
-  searchContainer: { padding: Spacing.md, backgroundColor: Colors.surfaceContainerLowest, borderBottomWidth: 1, borderBottomColor: Colors.outlineVariant },
-  searchBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: Colors.surfaceContainerLow, borderRadius: BorderRadius.full, paddingHorizontal: Spacing.md, height: 44, borderWidth: 1, borderColor: Colors.outlineVariant },
-  searchInput: { flex: 1, marginLeft: Spacing.sm, ...Typography.bodyMd, color: Colors.onSurface },
-  listContent: { padding: Spacing.md, paddingBottom: 100 },
-  bentoGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm, marginBottom: Spacing.md },
-  bentoItem: { flex: 1, minWidth: '45%', padding: Spacing.md, borderRadius: BorderRadius.md, backgroundColor: Colors.surfaceContainerLowest, borderWidth: 1, borderColor: Colors.outlineVariant, position: 'relative', overflow: 'hidden' },
+  container: { flex: 1, backgroundColor: colors.background },
+  searchContainer: { padding: spacing.md, backgroundColor: colors.surfaceContainerLowest, borderBottomWidth: 1, borderBottomColor: colors.outlineVariant },
+  searchBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surfaceContainerLow, borderRadius: borderRadius.full, paddingHorizontal: spacing.md, height: 44, borderWidth: 1, borderColor: colors.outlineVariant },
+  searchInput: { flex: 1, marginLeft: spacing.sm, ...typography.bodyMd, color: colors.onSurface },
+  listContent: { padding: spacing.md, paddingBottom: 100 },
+  bentoGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginBottom: spacing.md },
+  bentoItem: { flex: 1, minWidth: '45%', padding: spacing.md, borderRadius: borderRadius.md, backgroundColor: colors.surfaceContainerLowest, borderWidth: 1, borderColor: colors.outlineVariant, position: 'relative', overflow: 'hidden' },
   bentoIcon: { position: 'absolute', top: -10, right: -10, opacity: 0.1, fontSize: 64 },
-  bentoLabel: { ...Typography.detailSm, color: Colors.secondary, fontWeight: '600' },
-  bentoValue: { ...Typography.headlineLg, color: Colors.onSurface, marginTop: Spacing.xs },
-  bentoTotal: { backgroundColor: Colors.surfaceContainerLowest },
-  bentoCompleted: { backgroundColor: Colors.statusSuccessLight, borderColor: '#C8E6C9' },
-  bentoFailed: { backgroundColor: Colors.statusFailedLight, borderColor: '#FFCDD2' },
-  bentoReturned: { backgroundColor: Colors.statusRtsLight, borderColor: '#D1C4E9' },
-  filterContainer: { marginBottom: Spacing.md },
-  card: { backgroundColor: Colors.surfaceContainerLowest, borderRadius: BorderRadius.md, borderWidth: 1, borderColor: Colors.outlineVariant, overflow: 'hidden' },
-  cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: Spacing.sm, backgroundColor: Colors.surfaceContainerLow, borderBottomWidth: 1, borderBottomColor: Colors.outlineVariant },
+  bentoLabel: { ...typography.detailSm, color: colors.secondary, fontWeight: '600' },
+  bentoValue: { ...typography.headlineLg, color: colors.onSurface, marginTop: spacing.xs },
+  bentoTotal: { backgroundColor: colors.surfaceContainerLowest },
+  bentoCompleted: { backgroundColor: colors.successLight, borderColor: '#C8E6C9' },
+  bentoFailed: { backgroundColor: colors.failedLight, borderColor: '#FFCDD2' },
+  bentoReturned: { backgroundColor: colors.rtsLight, borderColor: '#D1C4E9' },
+  filterContainer: { marginBottom: spacing.md },
+  card: { backgroundColor: colors.surfaceContainerLowest, borderRadius: borderRadius.md, borderWidth: 1, borderColor: colors.outlineVariant, overflow: 'hidden' },
+  cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: spacing.sm, backgroundColor: colors.surfaceContainerLow, borderBottomWidth: 1, borderBottomColor: colors.outlineVariant },
   iconBox: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  timeText: { ...Typography.detailSm, color: Colors.secondary, fontWeight: '500' },
-  cardBody: { padding: Spacing.md, gap: Spacing.xs },
-  recipientName: { ...Typography.labelMd, color: Colors.onSurface },
-  address: { ...Typography.detailSm, color: Colors.secondary },
-  footerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: Spacing.sm },
-  trackingText: { ...Typography.detailXs, color: Colors.secondary, fontFamily: 'monospace' },
-  codText: { ...Typography.labelMd, color: Colors.statusSuccess, fontWeight: '700' },
-  reasonText: { ...Typography.detailXs, color: Colors.statusFailed, fontWeight: '500' },
-  emptyState: { alignItems: 'center', justifyContent: 'center', padding: Spacing.xl, marginTop: Spacing.xl },
-  emptyStateText: { ...Typography.bodyMd, color: Colors.secondary, marginTop: Spacing.md },
+  timeText: { ...typography.detailSm, color: colors.secondary, fontWeight: '500' },
+  cardBody: { padding: spacing.md, gap: spacing.xs },
+  recipientName: { ...typography.labelMd, color: colors.onSurface },
+  address: { ...typography.detailSm, color: colors.secondary },
+  footerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: spacing.sm },
+  trackingText: { ...typography.detailXs, color: colors.secondary, fontFamily: 'monospace' },
+  codText: { ...typography.labelMd, color: colors.success, fontWeight: '700' },
+  reasonText: { ...typography.detailXs, color: colors.failed, fontWeight: '500' },
+  emptyState: { alignItems: 'center', justifyContent: 'center', padding: spacing.xl, marginTop: spacing.xl },
+  emptyStateText: { ...typography.bodyMd, color: colors.secondary, marginTop: spacing.md },
 });

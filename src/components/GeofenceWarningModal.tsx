@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, Modal, TouchableOpacity, TextInput, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing, BorderRadius } from '../theme';
+import { colors, typography, spacing, borderRadius } from '../theme';
 
 interface GeofenceWarningModalProps {
   visible: boolean;
@@ -37,7 +37,7 @@ export function GeofenceWarningModal({ visible, distanceMeters, onClose, onOverr
         <View style={styles.container}>
           {/* Warning Icon */}
           <View style={styles.warningIcon}>
-            <MaterialIcons name="warning" size={32} color={Colors.error} />
+            <MaterialIcons name="warning" size={32} color={colors.error} />
           </View>
 
           <Text style={styles.title}>Location Mismatch</Text>
@@ -57,7 +57,7 @@ export function GeofenceWarningModal({ visible, distanceMeters, onClose, onOverr
                 <MaterialIcons
                   name={selectedReason === reason ? 'radio-button-checked' : 'radio-button-unchecked'}
                   size={20}
-                  color={selectedReason === reason ? Colors.primary : Colors.secondary}
+                  color={selectedReason === reason ? colors.primary : colors.secondary}
                 />
                 <Text style={[styles.reasonText, selectedReason === reason && styles.reasonTextSelected]}>
                   {reason}
@@ -70,7 +70,7 @@ export function GeofenceWarningModal({ visible, distanceMeters, onClose, onOverr
             <TextInput
               style={styles.input}
               placeholder="Please specify the reason..."
-              placeholderTextColor={Colors.secondary}
+              placeholderTextColor={colors.secondary}
               value={customReason}
               onChangeText={setCustomReason}
               multiline
@@ -103,64 +103,64 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   container: {
-    backgroundColor: Colors.surfaceContainerLowest,
+    backgroundColor: colors.surfaceContainerLowest,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    padding: Spacing.lg,
-    paddingTop: Spacing.md,
+    padding: spacing.lg,
+    paddingTop: spacing.md,
   },
   warningIcon: {
     alignSelf: 'center',
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: Colors.errorContainer,
+    backgroundColor: colors.errorContainer,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: Spacing.md,
+    marginBottom: spacing.md,
   },
   title: {
-    ...Typography.headlineLg,
-    color: Colors.error,
+    ...typography.headlineLg,
+    color: colors.error,
     textAlign: 'center',
   },
   subtitle: {
-    ...Typography.bodyMd,
-    color: Colors.onSurfaceVariant,
+    ...typography.bodyMd,
+    color: colors.onSurfaceVariant,
     textAlign: 'center',
-    marginTop: Spacing.sm,
+    marginTop: spacing.sm,
   },
   distanceText: {
     fontWeight: '700',
-    color: Colors.error,
+    color: colors.error,
   },
   question: {
-    ...Typography.labelMd,
-    color: Colors.onSurface,
+    ...typography.labelMd,
+    color: colors.onSurface,
     textAlign: 'center',
-    marginTop: Spacing.md,
-    marginBottom: Spacing.md,
+    marginTop: spacing.md,
+    marginBottom: spacing.md,
   },
   reasons: {
-    gap: Spacing.sm,
+    gap: spacing.sm,
   },
   reasonOption: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.sm,
-    paddingVertical: Spacing.sm,
-    paddingHorizontal: Spacing.md,
-    borderRadius: BorderRadius.md,
+    gap: spacing.sm,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderRadius: borderRadius.md,
     borderWidth: 1,
-    borderColor: Colors.outlineVariant,
+    borderColor: colors.outlineVariant,
   },
   reasonSelected: {
-    borderColor: Colors.primary,
-    backgroundColor: Colors.primaryFixed,
+    borderColor: colors.primary,
+    backgroundColor: colors.primaryFixed,
   },
   reasonText: {
-    ...Typography.bodyMd,
-    color: Colors.onSurface,
+    ...typography.bodyMd,
+    color: colors.onSurface,
     flex: 1,
   },
   reasonTextSelected: {
@@ -168,38 +168,38 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: Colors.outlineVariant,
-    borderRadius: BorderRadius.default,
-    padding: Spacing.md,
-    marginTop: Spacing.md,
-    ...Typography.bodyMd,
-    color: Colors.onSurface,
+    borderColor: colors.outlineVariant,
+    borderRadius: borderRadius.default,
+    padding: spacing.md,
+    marginTop: spacing.md,
+    ...typography.bodyMd,
+    color: colors.onSurface,
     minHeight: 80,
     textAlignVertical: 'top',
   },
   actions: {
     flexDirection: 'row',
-    gap: Spacing.sm,
-    marginTop: Spacing.lg,
+    gap: spacing.sm,
+    marginTop: spacing.lg,
   },
   closeBtn: {
     flex: 1,
     height: 48,
     borderWidth: 1,
-    borderColor: Colors.outline,
-    borderRadius: BorderRadius.md,
+    borderColor: colors.outline,
+    borderRadius: borderRadius.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
   closeBtnText: {
-    ...Typography.labelMd,
-    color: Colors.onSurfaceVariant,
+    ...typography.labelMd,
+    color: colors.onSurfaceVariant,
   },
   overrideBtn: {
     flex: 1,
     height: 48,
-    backgroundColor: Colors.primary,
-    borderRadius: BorderRadius.md,
+    backgroundColor: colors.primary,
+    borderRadius: borderRadius.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   overrideBtnText: {
-    ...Typography.labelMd,
-    color: Colors.onPrimary,
+    ...typography.labelMd,
+    color: colors.onPrimary,
   },
 });

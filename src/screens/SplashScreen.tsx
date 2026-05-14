@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, Animated, StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing } from '../theme';
+import { colors, typography, spacing } from '../theme';
 import { authService } from '../services/authService';
 import { api } from '../services/api';
 import { useManifest } from '../store/manifestStore';
@@ -60,7 +60,7 @@ export function SplashScreenView({ onFinish }: SplashScreenViewProps) {
     <View style={styles.container}>
       <Animated.View style={[styles.content, { opacity: fadeAnim, transform: [{ scale: scaleAnim }] }]}>
         <View style={styles.logoContainer}>
-          <MaterialIcons name="local-shipping" size={80} color={Colors.primaryContainer} />
+          <MaterialIcons name="local-shipping" size={80} color={colors.primaryContainer} />
         </View>
         <Text style={styles.title}>LBC EXPRESS</Text>
         <Text style={styles.subtitle}>Rider App</Text>
@@ -81,10 +81,10 @@ export function SplashScreenView({ onFinish }: SplashScreenViewProps) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.primaryContainer,
+    backgroundColor: colors.primaryContainer,
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: Spacing.marginMobile,
+    padding: spacing.marginMobile,
   },
   content: {
     flex: 1,
@@ -95,10 +95,10 @@ const styles = StyleSheet.create({
     width: 120,
     height: 120,
     borderRadius: 20,
-    backgroundColor: Colors.onPrimary,
+    backgroundColor: colors.onPrimary,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: Spacing.lg,
+    marginBottom: spacing.lg,
     elevation: 4,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
@@ -106,35 +106,35 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
   },
   title: {
-    ...Typography.headlineLg,
-    color: Colors.onPrimary,
+    ...typography.headlineLg,
+    color: colors.onPrimary,
     letterSpacing: 2,
     fontSize: 22,
   },
   subtitle: {
-    ...Typography.labelMd,
-    color: Colors.onPrimary,
+    ...typography.labelMd,
+    color: colors.onPrimary,
     opacity: 0.8,
-    marginTop: Spacing.xs,
+    marginTop: spacing.xs,
   },
   loadingContainer: {
     alignItems: 'center',
-    paddingBottom: Spacing.lg,
+    paddingBottom: spacing.lg,
   },
   dots: {
     flexDirection: 'row',
     gap: 8,
-    marginBottom: Spacing.sm,
+    marginBottom: spacing.sm,
   },
   dot: {
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: Colors.onPrimary,
+    backgroundColor: colors.onPrimary,
   },
   loadingText: {
-    ...Typography.detailXs,
-    color: Colors.onPrimary,
+    ...typography.detailXs,
+    color: colors.onPrimary,
     opacity: 0.7,
   },
 });

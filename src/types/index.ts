@@ -26,9 +26,12 @@ export interface Recipient {
 export type StopStatus = 'pending' | 'completed' | 'failed' | 'rts';
 
 export interface Stop {
+  _id: string;
   id: string;
+  stopId: string;
+  manifestId: string;
   sequence: number;
-  status: StopStatus;
+  status: 'pending' | 'in_progress' | 'completed' | 'failed' | 'rts';
   recipient: Recipient;
   address: Address;
   trackingNumber: string;
@@ -36,13 +39,11 @@ export interface Stop {
   codAmount: number;
   packageDetails: string;
   specialInstructions: string;
-  distanceKm: number;
+  distance: number;
   eta: string;
   attemptCount: number;
   maxAttempts: number;
-  completedAt?: string;
-  failureReason?: string;
-  failureNotes?: string;
+  deliveryResult?: DeliveryResult;
 }
 
 export interface RouteManifest {
@@ -91,4 +92,41 @@ export interface AIResponse {
     filters?: Record<string, string>;
     reorderedStops?: string[];
   };
+}
+
+export interface Manifest {
+  _id: string;
+  manifestId: string;
+  riderId: string;
+  date: string;
+  status: 'pending' | 'in_progress' | 'completed';
+  totalStops: number;
+  completedStops: number;
+  failedStops: number;
+  stops: Stop[];
+}
+
+export interface LatLng {
+  lat: number;
+  lng: number;
+}
+
+export interface AuthResponse {
+  token: string;
+  rider: RiderProfile;
+}
+
+export interface DeliveryProof {
+  signatureBase64?: string;
+  photoBase64?: string;
+  codCollected?: number;
+  timestamp: string;
+}
+
+export interface FailureData {
+  reason: string;
+  notes: string;
+  photoBase64?: string;
+  nextAction: 'reschedule' | 'rts' | 'retry';
+  timestamp: string;
 }
